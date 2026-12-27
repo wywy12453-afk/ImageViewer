@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediaManager 1.02</title>
+  <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/beta.css"><link rel="stylesheet" href="/release.css"><link rel="stylesheet" href="/changes101.css"><link rel="stylesheet" href="/ui102.css"><link rel="stylesheet" href="/float.css"></head>
+<body data-skin="light"><select hidden id="viewerChoice"></select><dialog id="photoViewer">
+    <div class="photo-head"><strong id="photoName"></strong><span id="photoIndex"></span>
+      <button type="button" id="photoSettings" class="headAction" data-photo="settings" aria-label="设置" aria-haspopup="dialog" title="设置 · 内存上限 (Ctrl + ,)">
+        <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M10 2h4l.6 2.6 1.9.8 2.3-1.3 2.9 2.9-1.3 2.3.8 1.9 2.6.6v4l-2.6.6-.8 1.9 1.3 2.3-2.9 2.9-2.3-1.3-1.9.8-.6 2.6h-4L9.4 23l-1.9-.8-2.3 1.3-2.9-2.9 1.3-2.3-.8-1.9-2.6-.6v-4l2.6-.6.8-1.9-1.3-2.3 2.9-2.9 2.3 1.3 1.9-.8Z" transform="translate(2.4 .96) scale(.8)"/>
+          <circle cx="12" cy="12" r="3.25"/>
+        </svg></span>
+      </button>
+      <button type="button" class="headAction" data-photo="help" title="快捷键" aria-label="快捷键"><span>?</span></button>
+      <button id="fullClose" hidden data-photo="close" aria-label="关闭">×</button></div>
+    <div id="photoArea" tabindex="-1" autofocus><div id="photoStage"></div><span id="photoLoading"></span></div>
+    <nav id="photoStrip" aria-label="前后图片缩略图"></nav>
+    <div id="photoTools">
+      <button data-photo="prev" title="上一张 (←)">←</button><button data-photo="next" title="下一张 (→)">→</button>
+      <button data-photo="out" title="缩小 (↓)">−</button><output id="photoZoom">100%</output><button data-photo="in" title="放大 (↑)">＋</button>
+      <button data-photo="actual">原大小</button><button data-photo="fit">适配窗口</button>
+      <button data-photo="left" title="逆时针旋转">↶</button><button data-photo="right" title="顺时针旋转">↷</button>
+      <button data-photo="box" title="拖出选框，在框内拖动可移动">选框</button><button id="film" class="on" aria-pressed="true" aria-controls="photoStrip" title="显示或隐藏缩略图">缩略图</button><button id="floatButton" title="悬浮 / 窗口 (F10)">悬浮</button><button data-photo="full">全屏</button><button data-photo="folder">所在位置</button>
+    </div>
+    <button id="leaveFloat" type="button" aria-label="关闭图片窗口" title="关闭 (Esc)">
+      <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M4.4 4.4 15.6 15.6M15.6 4.4 4.4 15.6" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+      </svg></span>
+    </button>
+    <div id="photoHelp" class="hidden">← / →　上一张、下一张<br>点击缩略图跳转，缩略图上滚轮翻页<br>↑ / ↓　点按缩放，长按连续缩放<br>滚轮　放大、缩小<br>PgUp / PgDn　上下滚动<br>鼠标拖动　移动图片<br>选框模式　拖动绘制，框内拖动移动，再点选框清除<br>1　原大小　　0　适配窗口<br>R / Shift + R　旋转<br>Home / End　首张、末张<br>F10　悬浮 / 窗口，单击图片或空白返回窗口<br>F11　全屏　　Esc　关闭查看器<br>Ctrl + ,　内存上限</div>
+  </dialog><script src="/fit.js"></script><script src="/reader.js"></script><script src="/bridge.js"></script><script src="/float.js"></script></body></html>

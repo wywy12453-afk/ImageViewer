@@ -1,0 +1,67 @@
+body{--surface:#fff;--accent:#10765b;--hover:#80808015;--line:#80808036}
+body[data-skin=night]{--surface:#292929;--accent:#8adbc0}
+body[data-skin=mint]{--surface:#f7fcfa}
+#caption{height:34px;display:flex;align-items:center;background:var(--surface);color:var(--text);user-select:none;border-bottom:1px solid var(--line)}
+#caption span{padding:0 14px;font-size:12px;font-weight:600;flex:1}
+#caption small{font-weight:400;padding-left:5px;color:var(--muted)}
+#caption button:focus{outline:none}
+#caption button{background:transparent;border:0;color:inherit;height:100%;width:46px;font:16px "Segoe UI"}
+#caption button:hover{background:var(--hover)}
+body #caption [data-window=close]:hover{background:#ce3232!important;color:#fff!important}
+.layout{height:calc(100vh - 34px)}
+.brand{height:60px}
+#settingTabs,#tagShelf,.groupRow,.pill{display:flex;align-items:center;gap:8px}
+#settingTabs{flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line)}
+#settingTabs button,#tagShelf button,.triangle{background:none;border:0;color:inherit;font:inherit}
+#settingTabs button{font-size:14px;padding:10px 9px;border-bottom:2px solid transparent}
+#settingTabs .current{border-color:var(--accent);color:var(--accent);font-weight:600}
+#settingsView .settings-block{background:none;border:0;padding:12px 0}
+#settingsView h3{margin-bottom:18px}
+#tagsView{max-width:960px;margin:auto}
+#tagShelf{margin:22px 0 48px;flex-wrap:wrap}
+#tagShelf .pill{border:1px dashed var(--muted);border-radius:24px;padding:8px 14px;font-size:14px}
+#tagShelf .group{border:2px solid var(--text);font-weight:600}
+#tagShelf .pill:hover,.triangle:hover,#settingTabs button:hover,#fileMenu button:hover{background:var(--hover)}
+.pill small{opacity:.7;margin-left:4px}
+.groupRow{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.groupRow>:first-child{flex:1}
+.groupRow p{margin-top:4px}
+#memberHint{font-size:12px;color:var(--muted)}
+#chosenTags{margin:0 0 10px}
+#chosenTags .nav-btn{width:100%}
+#tagCloud{max-height:115px;overflow:auto}
+[data-filtertag]{cursor:pointer}
+.triangle{display:grid;place-items:center;width:19px;height:26px;flex:none}
+.triangle:before{content:'';border:5px solid transparent;border-left:7px solid currentColor;margin-left:5px}
+.triangle[aria-expanded=true]:before{transform:rotate(90deg);margin:5px 0 0}
+.side-title{justify-content:flex-start;gap:6px;cursor:pointer}
+.side-title [data-add]{margin-left:auto}
+.eye{flex:none}.eye[aria-pressed=true]{color:var(--accent)}
+#browseView.busy>:not(.view-head,#loadingLibrary,#within,#libraryNav,.batch){display:none!important}
+#loadingLibrary{padding:36px;color:var(--muted);text-align:center}
+#loadingLibrary:before{display:inline-block;content:'';width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin-right:10px;animation:spin10 .8s linear infinite}
+@keyframes spin10{to{transform:rotate(360deg)}}
+#browseView .batch #multi{display:inline-flex}
+.selecting .pick{opacity:1}
+.pick{z-index:2}
+#mediaGrid .card{user-select:none}
+#fileMenu{position:fixed;z-index:3000;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:15px;padding:6px;min-width:200px;box-shadow:0 10px 34px #0002}
+#fileMenu hr{border:0;border-top:1px solid var(--line);margin:5px}
+#fileMenu button{display:block;background:none;text-align:left;padding:10px 13px;width:100%;border:0;color:inherit;border-radius:9px;font-size:14px}
+#fileMenu button:disabled{opacity:.45;cursor:default}
+#fileMenu button.danger{color:#d54741!important}
+#moveTarget{max-width:100%;padding:9px}
+#photoViewer{z-index:4000}
+body:has(#photoViewer[open]) #caption{visibility:hidden}
+body:has(#photoViewer[open]) .layout{visibility:hidden}
+
+
+.side-item[data-cat]{gap:6px}
+.side-item .eye{width:22px;height:24px}
+.side-item .eye[aria-pressed=true] .line{color:var(--accent)}
+#chosenTags .tag-chip{margin:2px;border:1px solid var(--line);color:var(--text);background:var(--hover)}
+#chosenTags .tag-chip:hover{border-color:var(--accent)}
+#browseView.busy .filters{visibility:hidden}
+#caption [data-window=max]{font-size:20px}
+#settingsView .rowB{padding:6px 0}
+#jobInfo{margin:8px 0 14px}
